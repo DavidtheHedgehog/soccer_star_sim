@@ -1,0 +1,15 @@
+{
+  "name": "ronalsim",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0",
+    "vite": "^5.4.11"
+  }
+}

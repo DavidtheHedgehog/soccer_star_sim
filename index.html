@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>七号疯魔模拟器</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23080b0b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='Arial' font-weight='900' fill='%23f2c94c'%3E7%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <section class="brand">
+          <div class="brand-mark">7</div>
+          <div>
+            <h1>七号疯魔模拟器</h1>
+            <p>架空足坛人生讽刺模拟器</p>
+          </div>
+        </section>
+        <section class="identity">
+          <div class="crest">Q7</div>
+          <div>
+            <strong id="playerName">奎斯七号</strong>
+            <span id="eraLabel">海岛青训</span>
+          </div>
+        </section>
+        <section class="stats-strip" aria-label="生涯指标">
+          <div><span>名望</span><strong id="fameStat">24</strong></div>
+          <div><span>资产</span><strong id="moneyStat">¥0.2M</strong></div>
+          <div><span>进球</span><strong id="goalsStat">0</strong></div>
+          <div><span>疯魔</span><strong class="danger" id="madnessStat">8%</strong></div>
+          <div><span>压力</span><strong class="danger" id="pressureStat">15%</strong></div>
+        </section>
+      </header>
+
+      <section class="workspace">
+        <aside class="timeline-panel">
+          <div class="panel-head">
+            <h2>职业生涯时间线</h2>
+            <button class="icon-button" id="timelineMode" title="压缩/展开时间线">⇆</button>
+          </div>
+          <ol class="timeline" id="timeline"></ol>
+        </aside>
+
+        <section class="stage-panel">
+          <div class="season-card">
+            <div><span>当前赛季</span><strong id="seasonLabel">2002/03</strong></div>
+            <div><span>出场</span><strong id="appsStat">0</strong></div>
+            <div><span>助攻</span><strong id="assistsStat">0</strong></div>
+            <div><span>评分</span><strong id="ratingStat">6.4</strong></div>
+            <div><span>状态</span><strong id="healthStat">健康</strong></div>
+          </div>
+
+          <div class="pitch-wrap">
+            <canvas id="pitch" width="960" height="430" aria-label="模拟球场"></canvas>
+            <div class="pitch-chip left" id="mediaChip">媒体关注 +0%</div>
+            <div class="pitch-chip right" id="egoChip">个人野心 +0%</div>
+            <div class="pitch-chip bottom" id="clubChip">俱乐部目标：成长</div>
+          </div>
+
+          <div class="dashboard-row">
+            <section class="pressure-block">
+              <div class="meter-copy">
+                <span>生涯压力值</span>
+                <strong id="pressureBig">15%</strong>
+                <em id="riskLabel">低风险</em>
+              </div>
+              <div class="meter">
+                <div id="pressureBar"></div>
+                <i id="pressureNeedle"></i>
+              </div>
+              <ul id="activeEffects" class="effect-list"></ul>
+              <blockquote id="quoteLine">“训练结束后还要加练一小时。”</blockquote>
+            </section>
+
+            <section class="relations-panel">
+              <h2>关系与合同</h2>
+              <div id="relations" class="relations"></div>
+            </section>
+          </div>
+        </section>
+
+        <aside class="events-panel">
+          <div class="panel-head">
+            <h2>场外事件 & 公关决策</h2>
+            <span class="counter" id="eventCount">0</span>
+          </div>
+          <div id="eventStack" class="event-stack"></div>
+          <button class="wide-button" id="nextYear">推进下一季度</button>
+
+          <section class="aftermath-panel">
+            <div class="panel-head small-head">
+              <h2>事件后续</h2>
+              <span id="aftermathCount">0</span>
+            </div>
+            <div id="aftermathLog" class="aftermath-log"></div>
+          </section>
+
+          <section class="trend-panel">
+            <div class="panel-head small-head">
+              <h2>热搜榜</h2>
+              <span id="trendHeat">热度 0</span>
+            </div>
+            <ol id="trends" class="trends"></ol>
+          </section>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="achievements-panel">
+          <div class="panel-head small-head">
+            <h2>成就墙</h2>
+            <span id="achievementCount">0/0</span>
+          </div>
+          <div id="achievements" class="achievements"></div>
+        </section>
+
+        <section class="ending-panel">
+          <div class="panel-head small-head">
+            <h2>结局分支</h2>
+            <button class="control-button compact" id="endingBtn">查看结局</button>
+          </div>
+          <div id="endingBox" class="ending-box"></div>
+        </section>
+      </section>
+
+      <section class="debug-panel" aria-label="模拟控制台">
+        <div class="control-main">
+          <button class="primary-control" id="pauseBtn">暂停</button>
+          <button class="control-button" id="resetBtn">重置</button>
+        </div>
+        <div class="control-group">
+          <label>模拟速度</label>
+          <div class="segmented" id="speedControls">
+            <button data-speed="0.5">0.5x</button>
+            <button data-speed="1" class="active">1x</button>
+            <button data-speed="2">2x</button>
+            <button data-speed="5">5x</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="seedInput">随机种子</label>
+          <div class="seed-row">
+            <input id="seedInput" value="20060205" inputmode="numeric" />
+            <button id="rollSeed" title="随机种子">↻</button>
+          </div>
+        </div>
+        <div class="control-group sliders">
+          <label>世界参数</label>
+          <div><span>媒体记者</span><input id="journalists" type="range" min="20" max="260" value="90" /></div>
+          <div><span>球迷数量</span><input id="fans" type="range" min="1000" max="11000" value="4600" /></div>
+        </div>
+        <div class="control-group cheats">
+          <label>快速调整</label>
+          <button data-cheat="fame">名望 +10</button>
+          <button data-cheat="calm">压力 -15</button>
+          <button data-cheat="cash">资金 +1M</button>
+          <button data-cheat="bomb">触发争议</button>
+        </div>
+        <div class="control-group saves">
+          <label>存档</label>
+          <button id="saveLocal">本地保存</button>
+          <button id="loadLocal">读取本地</button>
+          <button id="exportSave">导出</button>
+          <label class="file-button" for="importSave">导入</label>
+          <input id="importSave" type="file" accept="application/json" />
+        </div>
+      </section>
+
+      <footer class="footnote">
+        <span id="dateLine">当前时间：2002年08月</span>
+        <span>声明：本作是完全架空讽刺模拟。人物、俱乐部、事件均为虚构桥段，不指向现实个人。</span>
+        <span id="fps">FPS 60</span>
+      </footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
